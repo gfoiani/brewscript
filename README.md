@@ -245,9 +245,15 @@ cargo run --example anatomy
 
 ## Speed
 
-On the six small programs in [benchmarks/](benchmarks/), it goes from 1.3 times faster than
-Python 3.14 to 2.1 times slower, measured on an Apple silicon Mac. They are made for this
-comparison and say nothing about Python's libraries. To measure it on your machine:
+Compared with Python on the six small programs in [benchmarks/](benchmarks/):
+
+| Computer | Python | Brew Script is |
+|---|---|---|
+| Apple silicon Mac | 3.14 | from 1.3 times faster to 2.1 times slower |
+| Intel/AMD Linux, on GitHub Actions | 3.12 | from 1.8 to 3.3 times slower |
+
+The programs are made for this comparison and say nothing about Python's libraries. To
+measure it on your machine:
 
 ```sh
 cargo build --release && python3 benchmarks/compare.py
