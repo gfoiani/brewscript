@@ -1,0 +1,24 @@
+[package]
+name = "brewscript"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A small beer-themed scripting language, written from scratch on purpose."
+license = "MIT"
+repository = "https://github.com/gfoiani/brewscript"
+publish = false
+
+# Empty by design: "from scratch" means the Rust standard library and nothing else.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Slower to compile, but an interpreter is made of small functions that call each other:
+# seeing them all at once matters.
+[profile.release]
+lto = true
+codegen-units = 1

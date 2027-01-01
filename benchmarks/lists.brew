@@ -1,0 +1,20 @@
+// Fills a list one item at a time, then reads it back.
+recipe squares(count) {
+  pour items = []
+  pour i = 0
+  ferment i < count {
+    items = add(items, i * i)
+    i = i + 1
+  }
+  serve items
+}
+recipe total(items) {
+  pour sum = 0
+  pour i = 0
+  ferment i < size(items) {
+    sum = sum + items[i]
+    i = i + 1
+  }
+  serve sum
+}
+cheers(total(squares(300000)))

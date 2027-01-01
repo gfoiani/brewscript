@@ -1,0 +1,17 @@
+// Arithmetic on local variables in nested loops: counts the primes.
+recipe count_primes(limit) {
+  pour found = 0
+  pour n = 2
+  ferment n < limit {
+    pour divisor = 2
+    pour prime = fresh
+    ferment prime and divisor * divisor <= n {
+      taste n % divisor == 0 { prime = stale }
+      divisor = divisor + 1
+    }
+    taste prime { found = found + 1 }
+    n = n + 1
+  }
+  serve found
+}
+cheers(count_primes(30000))

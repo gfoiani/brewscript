@@ -1,0 +1,13 @@
+// The classic interview question, served cold.
+recipe pour_round(n) {
+  taste n % 15 == 0 { serve "MaltHops" }
+  taste n % 3 == 0 { serve "Malt" }
+  taste n % 5 == 0 { serve "Hops" }
+  serve n
+}
+
+pour n = 1
+ferment n <= 15 {
+  cheers(pour_round(n))
+  n = n + 1
+}

@@ -1,0 +1,2 @@
+# The tests compare the output byte by byte, on Windows too.
+* text=auto eol=lf

@@ -1,0 +1,7 @@
+// Recursive on purpose: it is also the speed benchmark.
+recipe fib(n) {
+  taste n < 2 { serve n }
+  serve fib(n - 1) + fib(n - 2)
+}
+
+cheers(fib(20))

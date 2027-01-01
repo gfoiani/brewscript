@@ -1,0 +1,29 @@
+// How bitter is this beer? Every addition is [name, alpha acids %, grams, utilization].
+recipe ibu(alpha, grams, liters, utilization) {
+  serve alpha * grams * utilization * 10 / liters
+}
+
+pour liters = 20
+pour additions = [
+  ["Magnum", 12, 20, 0.23],
+  ["Cascade", 6, 30, 0.12],
+  ["Citra", 12.5, 30, 0.05],
+]
+
+pour total = 0
+pour i = 0
+ferment i < size(additions) {
+  pour hop = additions[i]
+  pour bitterness = ibu(hop[1], hop[2], liters, hop[3])
+  cheers(hop[0] + ":", round(bitterness, 1), "IBU")
+  total = total + bitterness
+  i = i + 1
+}
+
+cheers("Total:", round(total, 1), "IBU")
+
+taste total > 40 {
+  cheers("This is an IPA")
+} otherwise {
+  cheers("It needs more hops")
+}

@@ -1,0 +1,22 @@
+// Creates closures and calls them, each with its own state.
+recipe new_tap() {
+  pour pints = 0
+  recipe fill(amount) {
+    pints = pints + amount
+    serve pints
+  }
+  serve fill
+}
+recipe run(taps) {
+  pour total = 0
+  pour i = 0
+  ferment i < taps {
+    pour tap = new_tap()
+    tap(1)
+    tap(2)
+    total = total + tap(3)
+    i = i + 1
+  }
+  serve total
+}
+cheers(run(50000))

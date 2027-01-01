@@ -1,0 +1,16 @@
+// Closures: every tap counts its own pints.
+recipe new_tap(name) {
+  pour pints = 0
+  recipe fill() {
+    pints = pints + 1
+    serve name + " #" + text(pints)
+  }
+  serve fill
+}
+
+pour ipa = new_tap("IPA")
+pour stout = new_tap("Stout")
+
+cheers(ipa())
+cheers(ipa())
+cheers(stout())
