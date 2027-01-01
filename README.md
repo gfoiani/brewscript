@@ -120,7 +120,9 @@ $ brewscript
 6
 ```
 
-There are more programs in [examples/](examples/), each with its expected output.
+There are more programs in [examples/](examples/), each with its expected output. For a
+complete project, see [brew-day](https://github.com/gfoiani/brew-day), which turns a beer
+recipe into the sheet to follow while brewing.
 
 ### History in the interactive mode
 
