@@ -122,6 +122,31 @@ $ brewscript
 
 There are more programs in [examples/](examples/), each with its expected output.
 
+### History in the interactive mode
+
+The interactive mode does not remember what you typed.
+[rlwrap](https://github.com/hanslub42/rlwrap), a separate program, adds that on macOS, Linux
+and WSL:
+
+```sh
+brew install rlwrap
+rlwrap brewscript
+```
+
+Now the up and down arrows bring back earlier lines, Ctrl-R searches them, and the left and
+right arrows move inside the line. The history is kept in `~/.brewscript_history`, so it is
+still there the next time. Only the lines are kept: variables and recipes start from zero in
+each session.
+
+To have it every time, add this line to `~/.zshrc`, or to `~/.bashrc` if you use Bash, and
+open a new terminal:
+
+```sh
+alias brewscript='rlwrap brewscript'
+```
+
+Running a file with `brewscript hello.brew` works as before.
+
 ## The language in five minutes
 
 | Brew Script | In other languages |
